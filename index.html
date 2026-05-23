@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para ti, Mily 🌸</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Nunito:wght@200;300;400&family=Dancing+Script:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+    <!-- Aurora de fondo -->
+    <div class="aurora">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+    </div>
+
+    <canvas id="particleCanvas"></canvas>
+    <div id="heartsLayer"></div>
+    <div id="petalsLayer"></div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="sound/cancion.mp3" type="audio/mpeg" />
+    </audio>
+
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Música">
+        <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+        </svg>
+        <div class="sound-bars" id="soundBars">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </button>
+
+
+    <!-- ═══════════ SCREEN 1: PORTADA ═══════════ -->
+    <div class="screen" id="screen1">
+        <div class="s1-glow"></div>
+        <div class="s1-content">
+            <p class="s1-eyebrow">un regalo para</p>
+            <h1 class="s1-name" id="titleName"></h1>
+            <p class="s1-tagline">siempre tú · siempre así</p>
+            <button class="cta-btn" id="ctaBtn" onclick="goToFlowers(event)">
+                <span class="btn-label">abrir</span>
+                <span class="btn-heart">♡</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+        <div class="pulse-ring"></div>
+    </div>
+
+
+    <!-- ═══════════ SCREEN 2: FLORES ═══════════ -->
+    <div class="screen hidden" id="screen2">
+        <div class="scene">
+
+            <div class="top-text">
+                <h2>Para ti,<br>solo para ti</h2>
+                <p>con todo mi amor</p>
+            </div>
+
+            <div class="bouquet-wrap" id="bouquetWrap">
+                <!-- ══════════════════════════════════════════
+                     RAMO: 3 TALLOS · 3 FLORES
+                ══════════════════════════════════════════ -->
+                <svg viewBox="0 0 360 440" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+                    <defs>
+                        <!-- Flor central: rosa profundo -->
+                        <radialGradient id="gCa" cx="35%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#f5c0d0" />
+                            <stop offset="50%" stop-color="#d04570" />
+                            <stop offset="100%" stop-color="#9e2848" />
+                        </radialGradient>
+                        <radialGradient id="gCb" cx="35%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#fad0e0" />
+                            <stop offset="55%" stop-color="#e07090" />
+                            <stop offset="100%" stop-color="#b84060" />
+                        </radialGradient>
+                        <radialGradient id="gCc" cx="40%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#fde0ea" />
+                            <stop offset="100%" stop-color="#f0a0b8" />
+                        </radialGradient>
+                        <!-- Flor izquierda: rosa suave -->
+                        <radialGradient id="gLa" cx="35%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#f8c8d8" />
+                            <stop offset="55%" stop-color="#e08098" />
+                            <stop offset="100%" stop-color="#b85878" />
+                        </radialGradient>
+                        <radialGradient id="gLb" cx="40%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#fce0ea" />
+                            <stop offset="100%" stop-color="#f0a8c0" />
+                        </radialGradient>
+                        <!-- Flor derecha: malva rosado -->
+                        <radialGradient id="gRa" cx="35%" cy="30%" r="65%">
+                            <stop offset="0%" stop-color="#fad0e0" />
+                            <stop offset="55%" stop-color="#d86888" />
+                            <stop offset="100%" stop-color="#ac4060" />
+                        </radialGradient>
+                        <radialGradient id="gRb" cx="40%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#fce8f0" />
+                            <stop offset="100%" stop-color="#f2b0c8" />
+                        </radialGradient>
+                        <!-- Centro flores -->
+                        <radialGradient id="gKern" cx="40%" cy="35%" r="65%">
+                            <stop offset="0%" stop-color="#fce8ee" />
+                            <stop offset="100%" stop-color="#f0b0c0" />
+                        </radialGradient>
+                        <!-- Hojas -->
+                        <radialGradient id="gHoja" cx="35%" cy="25%" r="65%">
+                            <stop offset="0%" stop-color="#5aaa60" />
+                            <stop offset="100%" stop-color="#1a3d20" />
+                        </radialGradient>
+                        <radialGradient id="gHoja2" cx="35%" cy="25%" r="65%">
+                            <stop offset="0%" stop-color="#489055" />
+                            <stop offset="100%" stop-color="#152e18" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- ══ 3 TALLOS ══ -->
+                    <g fill="none" stroke-linecap="round">
+                        <!-- Tallo central (va al centro arriba) -->
+                        <path d="M180 438 C180 400 180 355 180 305 C180 260 180 225 180 160"
+                              stroke="#2a5630" stroke-width="5"/>
+                        <!-- Tallo izquierdo (curva suave hacia la izquierda) -->
+                        <path d="M173 434 C168 395 155 360 135 318 C118 282 108 252 105 220 C103 200 104 188 104 170"
+                              stroke="#2a5630" stroke-width="4.5"/>
+                        <!-- Tallo derecho (curva suave hacia la derecha) -->
+                        <path d="M187 434 C192 395 205 360 225 318 C242 282 252 252 255 220 C257 200 256 188 256 170"
+                              stroke="#2a5630" stroke-width="4.5"/>
+                    </g>
+
+                    <!-- ══ HOJAS TALLO IZQUIERDO ══ -->
+                    <ellipse cx="142" cy="322" rx="26" ry="10" fill="url(#gHoja)"
+                             transform="rotate(-46 142 322)" class="petal-anim"/>
+                    <ellipse cx="115" cy="272" rx="23" ry="9"  fill="url(#gHoja2)"
+                             transform="rotate(-55 115 272)" class="petal-anim"/>
+                    <ellipse cx="104" cy="230" rx="20" ry="8"  fill="url(#gHoja)"
+                             transform="rotate(-62 104 230)" class="petal-anim"/>
+
+                    <!-- ══ HOJAS TALLO DERECHO ══ -->
+                    <ellipse cx="218" cy="316" rx="26" ry="10" fill="url(#gHoja)"
+                             transform="rotate(44 218 316)" class="petal-anim"/>
+                    <ellipse cx="245" cy="266" rx="23" ry="9"  fill="url(#gHoja2)"
+                             transform="rotate(53 245 266)" class="petal-anim"/>
+                    <ellipse cx="256" cy="225" rx="20" ry="8"  fill="url(#gHoja)"
+                             transform="rotate(60 256 225)" class="petal-anim"/>
+
+                    <!-- ══ HOJAS TALLO CENTRAL ══ -->
+                    <ellipse cx="170" cy="300" rx="22" ry="8.5" fill="url(#gHoja2)"
+                             transform="rotate(-34 170 300)" class="petal-anim"/>
+                    <ellipse cx="190" cy="300" rx="22" ry="8.5" fill="url(#gHoja)"
+                             transform="rotate(34 190 300)" class="petal-anim"/>
+                    <ellipse cx="175" cy="248" rx="18" ry="7.5" fill="url(#gHoja)"
+                             transform="rotate(-28 175 248)" class="petal-anim"/>
+                    <ellipse cx="185" cy="248" rx="18" ry="7.5" fill="url(#gHoja2)"
+                             transform="rotate(28 185 248)" class="petal-anim"/>
+
+                    <!-- ═══════════════════════════════════════
+                         FLOR IZQUIERDA (mediana)
+                    ═══════════════════════════════════════ -->
+                    <g transform="translate(104,158)">
+                        <g class="petal-anim">
+                        <!-- Capa exterior: 7 pétalos -->
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gLa)" opacity="0.85" transform="rotate(0)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gLa)" opacity="0.85" transform="rotate(51.4)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gLa)" opacity="0.85" transform="rotate(102.8)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gLa)" opacity="0.85" transform="rotate(154.2)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gLa)" opacity="0.85" transform="rotate(205.7)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gLa)" opacity="0.85" transform="rotate(257.1)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gLa)" opacity="0.85" transform="rotate(308.5)"/>
+                        <!-- Capa media: 7 pétalos, desfasados 25.7° -->
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gLb)" opacity="0.92" transform="rotate(25.7)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gLb)" opacity="0.92" transform="rotate(77.1)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gLb)" opacity="0.92" transform="rotate(128.5)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gLb)" opacity="0.92" transform="rotate(180)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gLb)" opacity="0.92" transform="rotate(231.4)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gLb)" opacity="0.92" transform="rotate(282.8)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gLb)" opacity="0.92" transform="rotate(334.2)"/>
+                        <!-- Capa interior: 5 pétalos -->
+                        <path d="M0,1 C-6,-3 -6.5,-11 0,-18 C6.5,-11 6,-3 0,1Z" fill="#fde0ea" transform="rotate(36)"/>
+                        <path d="M0,1 C-6,-3 -6.5,-11 0,-18 C6.5,-11 6,-3 0,1Z" fill="#fde0ea" transform="rotate(108)"/>
+                        <path d="M0,1 C-6,-3 -6.5,-11 0,-18 C6.5,-11 6,-3 0,1Z" fill="#fde0ea" transform="rotate(180)"/>
+                        <path d="M0,1 C-6,-3 -6.5,-11 0,-18 C6.5,-11 6,-3 0,1Z" fill="#fde0ea" transform="rotate(252)"/>
+                        <path d="M0,1 C-6,-3 -6.5,-11 0,-18 C6.5,-11 6,-3 0,1Z" fill="#fde0ea" transform="rotate(324)"/>
+                        <!-- Centro -->
+                        <circle cx="0" cy="0" r="11"  fill="url(#gKern)"/>
+                        <circle cx="0" cy="0" r="6.5" fill="#fce8ee"/>
+                        <circle cx="0" cy="0" r="3.5" fill="#f8d0dc"/>
+                        <circle cx="-2" cy="-2" r="2" fill="white" opacity="0.38"/>
+                        </g>
+                    </g>
+
+                    <!-- ═══════════════════════════════════════
+                         FLOR DERECHA (mediana)
+                    ═══════════════════════════════════════ -->
+                    <g transform="translate(256,158)">
+                        <g class="petal-anim">
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gRa)" opacity="0.85" transform="rotate(0)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gRa)" opacity="0.85" transform="rotate(51.4)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gRa)" opacity="0.85" transform="rotate(102.8)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gRa)" opacity="0.85" transform="rotate(154.2)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gRa)" opacity="0.85" transform="rotate(205.7)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gRa)" opacity="0.85" transform="rotate(257.1)"/>
+                        <path d="M0,2 C-12,-5 -13,-20 0,-34 C13,-20 12,-5 0,2Z" fill="url(#gRa)" opacity="0.85" transform="rotate(308.5)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gRb)" opacity="0.92" transform="rotate(25.7)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gRb)" opacity="0.92" transform="rotate(77.1)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gRb)" opacity="0.92" transform="rotate(128.5)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gRb)" opacity="0.92" transform="rotate(180)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gRb)" opacity="0.92" transform="rotate(231.4)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gRb)" opacity="0.92" transform="rotate(282.8)"/>
+                        <path d="M0,1.5 C-9,-4 -9.5,-15 0,-26 C9.5,-15 9,-4 0,1.5Z" fill="url(#gRb)" opacity="0.92" transform="rotate(334.2)"/>
+                        <path d="M0,1 C-6,-3 -6.5,-11 0,-18 C6.5,-11 6,-3 0,1Z" fill="#fde8f0" transform="rotate(36)"/>
+                        <path d="M0,1 C-6,-3 -6.5,-11 0,-18 C6.5,-11 6,-3 0,1Z" fill="#fde8f0" transform="rotate(108)"/>
+                        <path d="M0,1 C-6,-3 -6.5,-11 0,-18 C6.5,-11 6,-3 0,1Z" fill="#fde8f0" transform="rotate(180)"/>
+                        <path d="M0,1 C-6,-3 -6.5,-11 0,-18 C6.5,-11 6,-3 0,1Z" fill="#fde8f0" transform="rotate(252)"/>
+                        <path d="M0,1 C-6,-3 -6.5,-11 0,-18 C6.5,-11 6,-3 0,1Z" fill="#fde8f0" transform="rotate(324)"/>
+                        <circle cx="0" cy="0" r="11"  fill="url(#gKern)"/>
+                        <circle cx="0" cy="0" r="6.5" fill="#fce8ee"/>
+                        <circle cx="0" cy="0" r="3.5" fill="#f8cede"/>
+                        <circle cx="-2" cy="-2" r="2" fill="white" opacity="0.38"/>
+                        </g>
+                    </g>
+
+                    <!-- ═══════════════════════════════════════
+                         FLOR CENTRAL (grande, protagonista)
+                    ═══════════════════════════════════════ -->
+                    <g transform="translate(180,140)">
+                        <!-- Capa exterior: 8 pétalos, largo 46px -->
+                        <path d="M0,3 C-15,-7 -16,-28 0,-46 C16,-28 15,-7 0,3Z" fill="url(#gCa)" opacity="0.82" transform="rotate(0)"/>
+                        <path d="M0,3 C-15,-7 -16,-28 0,-46 C16,-28 15,-7 0,3Z" fill="url(#gCa)" opacity="0.82" transform="rotate(45)"/>
+                        <path d="M0,3 C-15,-7 -16,-28 0,-46 C16,-28 15,-7 0,3Z" fill="url(#gCa)" opacity="0.82" transform="rotate(90)"/>
+                        <path d="M0,3 C-15,-7 -16,-28 0,-46 C16,-28 15,-7 0,3Z" fill="url(#gCa)" opacity="0.82" transform="rotate(135)"/>
+                        <path d="M0,3 C-15,-7 -16,-28 0,-46 C16,-28 15,-7 0,3Z" fill="url(#gCa)" opacity="0.82" transform="rotate(180)"/>
+                        <path d="M0,3 C-15,-7 -16,-28 0,-46 C16,-28 15,-7 0,3Z" fill="url(#gCa)" opacity="0.82" transform="rotate(225)"/>
+                        <path d="M0,3 C-15,-7 -16,-28 0,-46 C16,-28 15,-7 0,3Z" fill="url(#gCa)" opacity="0.82" transform="rotate(270)"/>
+                        <path d="M0,3 C-15,-7 -16,-28 0,-46 C16,-28 15,-7 0,3Z" fill="url(#gCa)" opacity="0.82" transform="rotate(315)"/>
+                        <!-- Capa media: 8 pétalos, desfasados 22.5°, largo 36px -->
+                        <path d="M0,2 C-12,-6 -13,-22 0,-36 C13,-22 12,-6 0,2Z" fill="url(#gCb)" opacity="0.9" transform="rotate(22.5)"/>
+                        <path d="M0,2 C-12,-6 -13,-22 0,-36 C13,-22 12,-6 0,2Z" fill="url(#gCb)" opacity="0.9" transform="rotate(67.5)"/>
+                        <path d="M0,2 C-12,-6 -13,-22 0,-36 C13,-22 12,-6 0,2Z" fill="url(#gCb)" opacity="0.9" transform="rotate(112.5)"/>
+                        <path d="M0,2 C-12,-6 -13,-22 0,-36 C13,-22 12,-6 0,2Z" fill="url(#gCb)" opacity="0.9" transform="rotate(157.5)"/>
+                        <path d="M0,2 C-12,-6 -13,-22 0,-36 C13,-22 12,-6 0,2Z" fill="url(#gCb)" opacity="0.9" transform="rotate(202.5)"/>
+                        <path d="M0,2 C-12,-6 -13,-22 0,-36 C13,-22 12,-6 0,2Z" fill="url(#gCb)" opacity="0.9" transform="rotate(247.5)"/>
+                        <path d="M0,2 C-12,-6 -13,-22 0,-36 C13,-22 12,-6 0,2Z" fill="url(#gCb)" opacity="0.9" transform="rotate(292.5)"/>
+                        <path d="M0,2 C-12,-6 -13,-22 0,-36 C13,-22 12,-6 0,2Z" fill="url(#gCb)" opacity="0.9" transform="rotate(337.5)"/>
+                        <!-- Capa interior: 6 pétalos, largo 24px -->
+                        <path d="M0,1.5 C-8,-4 -8.5,-14 0,-24 C8.5,-14 8,-4 0,1.5Z" fill="url(#gCc)" opacity="0.95" transform="rotate(0)"/>
+                        <path d="M0,1.5 C-8,-4 -8.5,-14 0,-24 C8.5,-14 8,-4 0,1.5Z" fill="url(#gCc)" opacity="0.95" transform="rotate(60)"/>
+                        <path d="M0,1.5 C-8,-4 -8.5,-14 0,-24 C8.5,-14 8,-4 0,1.5Z" fill="url(#gCc)" opacity="0.95" transform="rotate(120)"/>
+                        <path d="M0,1.5 C-8,-4 -8.5,-14 0,-24 C8.5,-14 8,-4 0,1.5Z" fill="url(#gCc)" opacity="0.95" transform="rotate(180)"/>
+                        <path d="M0,1.5 C-8,-4 -8.5,-14 0,-24 C8.5,-14 8,-4 0,1.5Z" fill="url(#gCc)" opacity="0.95" transform="rotate(240)"/>
+                        <path d="M0,1.5 C-8,-4 -8.5,-14 0,-24 C8.5,-14 8,-4 0,1.5Z" fill="url(#gCc)" opacity="0.95" transform="rotate(300)"/>
+                        <!-- Capa íntima: 5 pétalos, largo 15px -->
+                        <path d="M0,1 C-5,-2.5 -5.5,-9 0,-15 C5.5,-9 5,-2.5 0,1Z" fill="#fce0ea" transform="rotate(36)"/>
+                        <path d="M0,1 C-5,-2.5 -5.5,-9 0,-15 C5.5,-9 5,-2.5 0,1Z" fill="#fce0ea" transform="rotate(108)"/>
+                        <path d="M0,1 C-5,-2.5 -5.5,-9 0,-15 C5.5,-9 5,-2.5 0,1Z" fill="#fce0ea" transform="rotate(180)"/>
+                        <path d="M0,1 C-5,-2.5 -5.5,-9 0,-15 C5.5,-9 5,-2.5 0,1Z" fill="#fce0ea" transform="rotate(252)"/>
+                        <path d="M0,1 C-5,-2.5 -5.5,-9 0,-15 C5.5,-9 5,-2.5 0,1Z" fill="#fce0ea" transform="rotate(324)"/>
+                        <!-- Centro -->
+                        <circle cx="0" cy="0" r="13"  fill="url(#gKern)"/>
+                        <circle cx="0" cy="0" r="8"   fill="#fce8ee"/>
+                        <circle cx="0" cy="0" r="4.5" fill="#f8d0dc"/>
+                        <circle cx="0" cy="0" r="2"   fill="#f0b8c8"/>
+                        <circle cx="-3" cy="-3" r="2.5" fill="white" opacity="0.38"/>
+                        <circle cx="2"  cy="-4" r="1.5" fill="white" opacity="0.28"/>
+                    </g>
+
+                    <!-- ── DESTELLOS ── -->
+                    <text x="180" y="78"  text-anchor="middle" font-size="14" fill="#ff8090" opacity="0.7" class="petal-anim">♡</text>
+                    <text x="104" y="104" text-anchor="middle" font-size="9"  fill="#ff9090" opacity="0.45" class="petal-anim">✦</text>
+                    <text x="256" y="104" text-anchor="middle" font-size="9"  fill="#ff9090" opacity="0.45" class="petal-anim">✦</text>
+                    <text x="142" y="60"  text-anchor="middle" font-size="7"  fill="#ff8888" opacity="0.3" class="petal-anim">✦</text>
+                    <text x="218" y="60"  text-anchor="middle" font-size="7"  fill="#ff8888" opacity="0.3" class="petal-anim">✦</text>
+
+                    <!-- ── CINTA ── -->
+                    <path d="M162 406 C140 400 120 396 112 410 C106 420 118 428 136 422 C152 416 160 408 162 406Z"
+                          fill="#c48090" opacity="0.72"/>
+                    <path d="M198 406 C220 400 240 396 248 410 C254 420 242 428 224 422 C208 416 200 408 198 406Z"
+                          fill="#c48090" opacity="0.72"/>
+                    <ellipse cx="180" cy="410" rx="19" ry="11.5" fill="#d4a0b0"/>
+                    <ellipse cx="180" cy="410" rx="9.5" ry="5.5" fill="#e8c0cc"/>
+                </svg>
+            </div>
+
+            <button class="open-letter-btn" onclick="goToBook()">ver las razones ♡</button>
+
+        </div>
+    </div>
+
+
+    <!-- ═══════════ SCREEN 3: CUADERNO ═══════════ -->
+    <div class="screen hidden" id="screen3">
+        <div class="notebook">
+
+            <button class="back-btn" onclick="goBack()">← volver</button>
+
+            <!-- Encabezado del cuaderno -->
+            <div class="nb-header">
+                <div class="nb-date" id="nbDate"></div>
+                <h2 class="nb-title">Para Mily,</h2>
+                <p class="nb-sub">lo que nunca te he dicho y siempre lo tengo en mi corazon</p>
+            </div>
+
+            <!-- Carta -->
+            <div class="nb-letter">
+                <p>Hay algo en la manera en que existes que hace que el resto del mundo tenga menos sentido sin ti.</p>
+                <p>No es solo tu belleza — aunque hay en ti una luz que los ojos no saben muy bien cómo sostener sin
+                    quedarse ahí un poco más de lo normal.</p>
+                <p>Es algo más difícil de nombrar. Es esa forma tuya de llenar cada espacio, de hacer que las cosas
+                    ordinarias se sientan completamente distintas cuando estás cerca.</p>
+                <p>Te miro y entiendo, sin esfuerzo, por qué existen palabras como <em>"hermosa"</em>, <em>"única"</em>,
+                    <em>"mía"</em>.
+                </p>
+                <p>Quiero que sepas que no hay un solo día en que no me sorprenda lo increíble que es tenerte en mi
+                    vida. Y que tú, exactamente como eres, eres lo más bonito que me ha pasado.</p>
+            </div>
+
+            <!-- 100 Razones -->
+            <div class="nb-section-header">
+                <div class="nb-section-line"></div>
+                <h3 class="nb-section-title">100 razones<br><span>por las que te amo</span></h3>
+                <div class="nb-section-line"></div>
+            </div>
+
+            <div class="reasons-list" id="reasonsList"></div>
+
+            <!-- 1 Razón para dejarte ir -->
+            <div class="nb-section-header" style="margin-top:3rem">
+                <div class="nb-section-line"></div>
+                <h3 class="nb-section-title one-reason-title">1 razón<br><span>para dejarte ir...</span></h3>
+                <div class="nb-section-line"></div>
+            </div>
+
+            <div class="one-reason-block" id="oneReason">
+                <p class="one-reason-answer">Ninguna.</p>
+                <div class="one-reason-body">
+                    <div class="one-reason">
+                        <h2>1 razón para dejarte ir...</h2>
+
+                        <p class="none">Ninguna.</p>
+
+                        <p>
+                            Porque desde que llegaste a mi vida,<br>
+                            entendí que hay personas que simplemente<br>
+                            se vuelven irremplazables.
+                        </p>
+
+                        <p>
+                            Y tú, Mily,<br>
+                            eres exactamente eso para mí.
+                        </p>
+
+                        <p>
+                            Eres la paz que no sabía que necesitaba,<br>
+                            la sonrisa que quiero ver todos los días,<br>
+                            el pensamiento bonito que aparece incluso<br>
+                            en mis momentos más distraídos.
+                        </p>
+
+                        <p>
+                            Contigo todo se siente diferente.<br>
+                            Más bonito.<br>
+                            Más real.<br>
+                            Más mío.
+                        </p>
+
+                        <p>
+                            No podría imaginar una razón para alejarme,<br>
+                            cuando eres la mejor parte de mis días,<br>
+                            la coincidencia más hermosa que me regaló la vida,<br>
+                            y la mujer que hace que mi corazón<br>
+                            se enamore más y más de ella cada día.
+                        </p>
+
+                        <p>
+                            Porque no solo me gustas,<br>
+                            Mily...<br>
+                            te amo de una forma tan sincera,<br>
+                            tan profunda y tan bonita,<br>
+                            que incluso las palabras se quedan cortas<br>
+                            para explicar todo lo que haces sentir en mí.
+                        </p>
+
+                        <p> Y si la vida me diera la oportunidad<br> de elegir mil veces,<br> mil veces volvería a
+                            escogerte a ti. </p>
+
+                        <p class="one-reason-close">
+                            Porque nadie deja ir<br>
+                            al amor de su vida.
+                        </p>
+                    </div>
+
+                    <div class="one-reason-sig">Con todo mi amor, siempre ♡</div>
+                </div>
+
+                <div class="nb-end">✦ fin ✦</div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
